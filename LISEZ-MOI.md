@@ -6,6 +6,7 @@ Dossier complet et autonome : on peut le déplacer, le copier, l'envoyer ou le m
 
 Double-clic, dans le navigateur (Chrome ou Safari) :
 
+- `index.html` : la porte d'entrée en ligne (ouvre la vue téléphone sur mobile, la vue ordinateur sinon).
 - `application.html` : l'application. Elle s'ouvre directement dans sa vue ordinateur ; le bouton Téléphone en haut passe à la vue iPhone.
 - `vues/ordinateur.html` : l'application présentée dans un écran d'ordinateur.
 - `vues/telephone.html` : l'application présentée dans un iPhone. Touchez l'icône Level Up pour l'ouvrir ; la barre blanche en bas (ou Échap) ramène à l'écran d'accueil.

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level Up by Genuine</title>
+<link rel="icon" href="icone.svg">
+<script>
+  /* Ouvre la vue téléphone sur un petit écran, sinon la vue ordinateur. */
+  var petit = window.matchMedia && window.matchMedia('(max-width: 820px)').matches;
+  location.replace(petit ? 'vues/telephone.html' : 'vues/ordinateur.html');
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=vues/ordinateur.html"></noscript>
+</head>
+<body style="background:#14063f">
+<p style="font-family:system-ui,sans-serif;color:#F6F2FF;text-align:center;margin-top:40vh">
+  <a href="vues/ordinateur.html" style="color:#E9DCC0">Ouvrir la maquette</a>
+</p>
+</body>
+</html>
