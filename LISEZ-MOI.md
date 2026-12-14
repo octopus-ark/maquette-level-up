@@ -22,7 +22,7 @@ Protection légère, dans le navigateur. En ligne, pour une vraie protection, ac
 
 - `application.html` : l'application.
 - `vues/` : les deux présentations (ordinateur, téléphone).
-- `photos/`, `logo-genuine.jpeg` : les images, dont le logo de la charte.
+- `photos/`, `logo-genuine.jpeg` : les images, dont le logo de la charte (`logo-level-up.png` : le logo découpé, affiché dans l'app).
 - `polices/` : la police Manrope.
 - `acces.js` : la demande de mot de passe.
 - `icone.svg` : l'icône de l'application.
