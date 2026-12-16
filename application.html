@@ -957,20 +957,22 @@ body.desk .pt-grid{grid-template-columns:repeat(3,1fr);gap:16px}
 body.maq .hd+.pt-grid{margin-top:26px}
 .pt{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:22px 14px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:center;color:inherit;font:inherit;transition:border-color var(--t2) var(--ease),transform var(--t2) var(--ease)}
 .pt:hover{border-color:var(--ch2);transform:translateY(-2px)}
-.pt .plg{height:92px;width:100%;display:grid;place-items:center}
-body.desk .pt .plg{height:118px}
+.pt .plg{flex:1;min-height:92px;width:100%;display:grid;place-items:center}
+body.desk .pt .plg{min-height:118px}
+.pt{min-height:150px;padding:18px 14px 16px}
+body.desk .pt{min-height:190px}
 .pt .plg img{max-width:82%;object-fit:contain}
 .pt b{display:block;font-weight:500;font-size:13.5px}
-.pt small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ch2);margin-top:4px}
+.pt small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ch2)}
 .pt-oa{display:inline-flex;align-items:baseline;gap:.26em;font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1;color:#fff;white-space:nowrap}
 .pt-oa span{font-weight:400;color:#b4a7e0}
-.pt-oa i{font-style:normal;color:#fffd05}
-.pt .pt-oa{font-size:21px}
-body.desk .pt .pt-oa{font-size:27px}
+.pt-oa i{font-style:normal;color:#b4a7e0}
+.pt .pt-oa{font-size:23px}
+body.desk .pt .pt-oa{font-size:38px}
 .pt-hero{margin:-32px -22px 22px;height:230px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(420px 200px at 50% 60%,rgba(87,56,173,.45),transparent),linear-gradient(180deg,#20096a,#14063f)}
 body.desk .pt-hero{margin:-34px -30px 24px;height:260px}
 .pt-hero img{max-width:62%;object-fit:contain}
-.pt-hero .pt-oa{font-size:42px}
+.pt-hero .pt-oa{font-size:52px}
 .pt-site{color:var(--ch1);text-decoration:none;border-bottom:1px solid rgba(233,220,192,.4)}
 .pt-site:hover{border-color:var(--ch1)}
 </style>
@@ -1236,7 +1238,9 @@ function tabs(){
     const crm=S.role!=='membre'?btn(['crm','CRM',ico.crm]):'';
     const gest=S.role==='admin'?`<button class="tab" data-t="param" onclick="goParam()">${ico.gear}<span>Gestion</span></button>`:'';
     /* téléphone : les quatre pages communes, puis CRM et Gestion après un filet (le compte est en haut, photo à côté de la cloche) */
-    $('tabbar').innerHTML='<span class="ind"></span>'+t.map(btn).join('')+(crm||gest?'<i class="tsep" aria-hidden="true"></i>'+crm+gest:'');
+    /* téléphone : un seul onglet Admin, qui propose CRM et Gestion (moins de boutons en bas) */
+    const adm=S.role!=='membre'?`<button class="tab" data-t="admin" onclick="adminMenu()">${ico.gear}<span>Admin</span></button>`:'';
+    $('tabbar').innerHTML='<span class="ind"></span>'+t.map(btn).join('')+(adm?'<i class="tsep" aria-hidden="true"></i>'+adm:'');
     /* ordinateur : pages communes, groupe Administration, puis notifications et profil en bas de la barre latérale */
     const hs=t.map(btn).join('')+(crm||gest?`<div class="sres"><span>Administration</span></div>${crm}${gest}`:'');
     const sn=`<button class="tab sp" data-t="notifs" onclick="openNotifs()">${ico.bell}<span>Notifications</span><i class="sbadge" id="sbN"></i></button>`;
@@ -1245,7 +1249,7 @@ function tabs(){
   const sb=$('sbN');if(sb){const u=unread();sb.textContent=u||'';sb.style.display=u?'':'none'}
   const ft=document.querySelector('#side .foot');if(ft)ft.classList.toggle('on',S.tab==='compte');
   /* sur mobile, Paramètres est une page poussée depuis Compte : l'onglet Compte reste actif */
-  document.querySelectorAll('#tabbar .tab').forEach(b=>{const on=b.dataset.t===S.tab||(S.tab==='param'&&b.dataset.t==='compte');b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+  document.querySelectorAll('#tabbar .tab').forEach(b=>{const on=b.dataset.t===S.tab||(b.dataset.t==='admin'&&(S.tab==='crm'||S.tab==='param'));b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   document.querySelectorAll('#side .tab').forEach(b=>{const on=b.dataset.t===S.tab;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
   placeInd();
 }
@@ -1357,7 +1361,7 @@ function replaysPage(){
   <div class="rpgrid mq-rpgrid">${L.map(i=>rpCard(RP[i],i)).join('')}</div>`;
 }
 /* Partenaires : les logos officiels (récupérés sur le site de chaque maison), une fiche au toucher */
-const OA_LOGO='<span class="pt-oa">octopus<span>ark<i>.</i></span></span>';
+let OA_LOGO='<span class="pt-oa">octopus<span>ark<i>.</i></span></span>';
 const PART=[
  {k:'millennium',n:'Millennium',s:'Affaires et événements',a:'Crissier, Vaud',u:'https://www.millennium.ch',w:'millennium.ch',h:[64,108],
   t:'Un lieu d’affaires et de rencontres unique en Suisse romande, aux portes de Lausanne. Un auditorium de 500 places, douze salles de conférence, des restaurants, une épicerie fine et un club de jazz. Le cadre des grands rendez-vous de la communauté.'},
@@ -1367,15 +1371,15 @@ const PART=[
   t:'Maison d’horlogerie genevoise fondée en 1830. Des montres élégantes et intemporelles, pensées pour accompagner les moments qui comptent.'},
  {k:'oddo',n:'ODDO BHF',s:'Banque privée et gestion',a:'Genève, Lausanne, Zurich',u:'https://www.oddo-bhf.com',w:'oddo-bhf.com',h:[60,96],
   t:'Groupe financier européen indépendant, fort de plus de 175 ans d’histoire. Banque privée, gestion d’actifs et banque d’investissement, avec des équipes à Genève, Lausanne et Zurich.'},
- {k:'octopus',n:'Octopus ARK',s:'Automatisation et IA',a:'Fribourg',u:'https://octopusark.ch',w:'octopusark.ch',
-  t:'Agence d’automatisation basée à Fribourg. Elle libère les entreprises des tâches répétitives grâce à des automatisations sur mesure et à l’intelligence artificielle. Octopus ARK a conçu l’application Level Up.'}];
+ {k:'octopus',n:'Octopus ARK',s:'Solutions numériques',a:'Fribourg, Suisse romande',u:'https://octopusark.ch',w:'octopusark.ch',
+  t:'Vous faites tourner l’entreprise, Octopus ARK fait tourner les machines. Basée à Fribourg, l’équipe crée des sites internet, des applications sur mesure et des automatisations, et met l’intelligence artificielle là où elle fait vraiment gagner du temps. Elle reste ensuite à vos côtés, pour la maintenance, le conseil et la formation. C’est elle qui a conçu l’application Level Up.'}];
 const ptLogo=(p,big)=>p.k==='octopus'?OA_LOGO:`<img src="partenaires/${p.k}.png" alt="${p.n}" style="height:${big?Math.round(p.h[1]*1.25):p.h[isDesk()?1:0]}px">`;
 function partenairesPage(){
   return `${topb()}<header class="hd"><h1>Nos <span class="gold">partenaires</span>.</h1><p class="lede">Des maisons qui partagent nos valeurs et accompagnent la communauté.</p></header>
-  <div class="pt-grid">${PART.map((p,i)=>`<button class="pt" onclick="openPartner(${i})"><span class="plg">${ptLogo(p)}</span><span><b>${p.n}</b><small>${p.s}</small></span></button>`).join('')}</div>`}
+  <div class="pt-grid">${PART.map((p,i)=>`<button class="pt" onclick="openPartner(${i})" aria-label="${p.n}, ${p.s.toLowerCase()}"><span class="plg">${ptLogo(p)}</span><small>${p.s}</small></button>`).join('')}</div>`}
 function openPartner(i){const p=PART[i];
-  openSheet(`<div class="pt-hero">${ptLogo(p,1)}</div><p class="eyebrow">${p.s}</p><h1 style="font-size:30px;margin-top:6px">${p.n}</h1>
-  <p style="font-size:14px;line-height:1.7;margin:18px 0 22px;color:var(--soft)">${p.t}</p><div class="rule" style="margin:0 0 6px"></div>
+  openSheet(`<div class="pt-hero" role="img" aria-label="${p.n}">${ptLogo(p,1)}</div><p class="eyebrow">${p.s}</p>
+  <p style="font-size:14px;line-height:1.7;margin:14px 0 22px;color:var(--soft)">${p.t}</p><div class="rule" style="margin:0 0 6px"></div>
   <div class="row"><span class="muted">Domaine</span><span>${p.s}</span></div><div class="row"><span class="muted">Présence</span><span>${p.a}</span></div><div class="row"><span class="muted">Site web</span><span><a class="pt-site" href="${p.u}" target="_blank" rel="noopener">${p.w}</a></span></div>`)}
 function crmPage(){
   const sec=S.crmSec,fl=S.ctFlash;S.ctFlash=null;
@@ -1589,6 +1593,10 @@ function openAddReplay(){openSheet(`<h1 style="font-size:28px">Ajouter un <span 
 function addReplay(e){e.preventDefault();const f=new FormData(e.target),t=(f.get('t')||'').trim();if(!t)return errF(e.target.t,'Indiquez un titre');
   const im=f.get('im');RP.push({t,sp:(f.get('sp')||'').trim()||'L’équipe Level Up',c:f.get('c'),img:im&&im.size?URL.createObjectURL(im):FMT.Masterclass,dur:2700,pos:0,isNew:1});const i=RP.length-1;
   notify('Nouveau replay',`${t}, avec ${RP[i].sp}.`,()=>openReplay(i));logA(`avez publié le replay ${t}`);closeSheet();render();toast('Replay publié')}
+function adminMenu(){if(S.role==='membre')return;if(S.role!=='admin'){closeSheet();go('crm');return}
+  const it=(fn,ic,b,sm)=>`<button class="gi" onclick="closeSheet();${fn}">${`<span class="gic">${ic}</span>`}<span class="gx"><b>${b}</b><small>${sm}</small></span><i class="chev"></i></button>`;
+  openSheet(`<p class="eyebrow">Administration</p><h1 style="font-size:28px;margin:6px 0 20px">Espace <span class="gold">admin</span>.</h1>
+  <div class="glist">${it("go('crm')",ico.crm,'CRM','Le carnet de contacts et les opportunités')}${it('goParam()',ico.gear,'Gestion','Membres, rôles, antennes, programme')}</div>`)}
 function goParam(){if(S.role!=='admin')return;
   if(S.tab==='param'){if(S.pp&&!isDesk())ppGo(null);else $('main').scrollTo({top:0,behavior:'smooth'});return}
   S.pp=null;go('param')}
