@@ -738,6 +738,8 @@ body.maq .close:hover{background:#E9DCC0;color:#220B64;transform:rotate(90deg)}
 body.maq .sheet.evs .gds{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 body.maq .sheet.evs .lead{font-size:14px;line-height:1.7;color:var(--soft);margin:20px 0 0}
 body.maq .screen.leaving .col-main{z-index:87}
+/* la barre du bas apparaît avec le reste, au-dessus du voile d'ouverture (et non derrière, puis d'un coup devant) */
+body.maq .screen.leaving .tabbar,body.maq .screen.leaving .side{z-index:88}
 body.maq .screen.leaving .intro-ov{opacity:1;background:transparent;transition:none}
 body.maq .screen.leaving .intro-ov>*{animation:none}
 body.maq .screen.leaving .intro-ov>*{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
@@ -1372,7 +1374,7 @@ const PART=[
  {k:'oddo',n:'ODDO BHF',s:'Banque privée et gestion',a:'Genève, Lausanne, Zurich',u:'https://www.oddo-bhf.com',w:'oddo-bhf.com',h:[60,96],
   t:'Groupe financier européen indépendant, fort de plus de 175 ans d’histoire. Banque privée, gestion d’actifs et banque d’investissement, avec des équipes à Genève, Lausanne et Zurich.'},
  {k:'octopus',n:'Octopus ARK',s:'Solutions numériques',a:'Fribourg, Suisse romande',u:'https://octopusark.ch',w:'octopusark.ch',
-  t:'Vous faites tourner l’entreprise, Octopus ARK fait tourner les machines. Basée à Fribourg, l’équipe crée des sites internet, des applications sur mesure et des automatisations, et met l’intelligence artificielle là où elle fait vraiment gagner du temps. Elle reste ensuite à vos côtés, pour la maintenance, le conseil et la formation. C’est elle qui a conçu l’application Level Up.'}];
+  t:'Agence numérique basée à Fribourg. Sites internet, applications sur mesure, automatisations et intégration de l’intelligence artificielle. Elle accompagne les entreprises sur tout ce qui touche au numérique, de la création à la maintenance. Octopus ARK a conçu l’application Level Up.'}];
 const ptLogo=(p,big)=>p.k==='octopus'?OA_LOGO:`<img src="partenaires/${p.k}.png" alt="${p.n}" style="height:${big?Math.round(p.h[1]*1.25):p.h[isDesk()?1:0]}px">`;
 function partenairesPage(){
   return `${topb()}<header class="hd"><h1>Nos <span class="gold">partenaires</span>.</h1><p class="lede">Des maisons qui partagent nos valeurs et accompagnent la communauté.</p></header>
