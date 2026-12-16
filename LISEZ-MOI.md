@@ -22,6 +22,7 @@ Protection légère, dans le navigateur. En ligne, pour une vraie protection, ac
 
 - `application.html` : l'application.
 - `vues/` : les deux présentations (ordinateur, téléphone).
+- `partenaires/` : les logos des partenaires (Millennium, Gemmyo, Baume & Mercier, ODDO BHF), repris des sites officiels de chaque maison.
 - `photos/`, `logo-genuine.jpeg` : les images, dont le logo de la charte (`logo-level-up.png` : le logo découpé, affiché dans l'app).
 - `polices/` : la police Manrope.
 - `acces.js` : la demande de mot de passe.
@@ -34,4 +35,5 @@ Garder la structure telle quelle : les fichiers s'appellent entre eux.
 - Maquette cliquable : données fictives, rien n'est enregistré. Recharger la page remet tout à zéro.
 - Vue administratrice (Isabelle Chappuis), mode sombre, fond Velours.
 - Date de démo fixe : mardi 24 novembre 2026.
-- Seuls liens vers internet : « Ajouter à mon agenda » (Google Agenda) et la signature Octopus ARK.
+- Seuls liens vers internet : « Ajouter à mon agenda » (Google Agenda), la signature Octopus ARK et les sites des partenaires.
+- Liste d’attente : l’atelier « Mental de dirigeante » (17 décembre) est complet. Après l’inscription sur la liste d’attente, une place se libère au bout d’une dizaine de secondes et une notification arrive.

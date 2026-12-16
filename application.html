@@ -921,6 +921,58 @@ body.maq:not(.desk) .composer{padding-bottom:30px}
 @media (prefers-reduced-motion:reduce){
 *{animation-duration:.01s!important;transition-duration:.01s!important}
 }
+
+/* ===== Membres : coordonnées visibles par toutes ===== */
+.mq-coord{display:grid;gap:10px;margin:0 0 22px}
+.mq-co{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(233,220,192,.05);color:inherit;text-decoration:none;min-width:0;transition:border-color var(--t2) var(--ease),background var(--t2) var(--ease)}
+.mq-co:hover{border-color:var(--ch2);background:rgba(233,220,192,.09)}
+.mq-co .ci{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none}
+.mq-co .ci svg{width:17px;height:17px;stroke:var(--ch1);fill:none;stroke-width:1.5}
+.mq-co>span:last-child{min-width:0}
+.mq-co small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ch2)}
+.mq-co b{display:block;font-weight:500;font-size:14px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Événements : date plus visible, mois bien séparés ===== */
+body.maq .evl{gap:16px}
+body.maq .evl .dt{width:68px;padding:9px 0 9px;border-radius:16px;border:1px solid rgba(233,220,192,.5);background:linear-gradient(160deg,rgba(233,220,192,.16),rgba(233,220,192,.04))}
+body.maq .evl .dt b{font-size:31px;font-weight:300;line-height:1.05;color:#F3EBDA;letter-spacing:-.02em}
+body.maq .evl .dt small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.22em;color:var(--ch1);margin-top:3px}
+body.maq .evl .tt{font-size:15px}
+body.maq .mq-ag .ag-l>.mhead{display:flex;align-items:center;gap:14px;margin:44px 0 14px;font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--ch1)}
+body.maq .mq-ag .ag-l>.mhead:first-child{margin-top:0}
+body.maq .mq-ag .ag-l>.mhead::after{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,rgba(233,220,192,.6),transparent)}
+body.maq .mq-ag .ag-l>.mhead small{order:2;font-size:10px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
+.mq-evc .dch{width:58px;height:62px;border-radius:14px;border-color:rgba(233,220,192,.5);background:rgba(20,6,63,.72)}
+.mq-evc .dch b{font-size:26px;font-weight:400}
+.mq-evc .dch small{font-size:10px;font-weight:600;margin-top:4px}
+
+/* ===== Liste d'attente ===== */
+.tag.wl{border-color:var(--ch2);color:var(--ch1)}
+.mq-bk.wl{border-color:rgba(233,220,192,.55);background:rgba(233,220,192,.09)}
+.mq-bk.off{border-color:var(--line);background:rgba(255,255,255,.03)}
+
+/* ===== Partenaires ===== */
+.pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+body.desk .pt-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+body.maq .hd+.pt-grid{margin-top:26px}
+.pt{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:22px 14px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:center;color:inherit;font:inherit;transition:border-color var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.pt:hover{border-color:var(--ch2);transform:translateY(-2px)}
+.pt .plg{height:92px;width:100%;display:grid;place-items:center}
+body.desk .pt .plg{height:118px}
+.pt .plg img{max-width:82%;object-fit:contain}
+.pt b{display:block;font-weight:500;font-size:13.5px}
+.pt small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ch2);margin-top:4px}
+.pt-oa{display:inline-flex;align-items:baseline;gap:.26em;font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1;color:#fff;white-space:nowrap}
+.pt-oa span{font-weight:400;color:#b4a7e0}
+.pt-oa i{font-style:normal;color:#fffd05}
+.pt .pt-oa{font-size:21px}
+body.desk .pt .pt-oa{font-size:27px}
+.pt-hero{margin:-32px -22px 22px;height:230px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(420px 200px at 50% 60%,rgba(87,56,173,.45),transparent),linear-gradient(180deg,#20096a,#14063f)}
+body.desk .pt-hero{margin:-34px -30px 24px;height:260px}
+.pt-hero img{max-width:62%;object-fit:contain}
+.pt-hero .pt-oa{font-size:42px}
+.pt-site{color:var(--ch1);text-decoration:none;border-bottom:1px solid rgba(233,220,192,.4)}
+.pt-site:hover{border-color:var(--ch1)}
 </style>
 </head>
 <body ontouchstart="">
@@ -974,12 +1026,16 @@ const M=[
  {n:'Julia Steiner',r:'CFO',c:'Helvet Capital',a:'Zurich',e:'Finance',p:P.d,bio:'Fonds dédié aux PME familiales. Mentor pour les premières levées.',on:1,role:'Responsable'},
  {n:'Chloé Monnier',r:'CEO',c:'Monnier Horlogerie',a:'Neuchâtel',e:'International',p:P.o,bio:'Horlogerie indépendante. Exporte vers l’Asie et le Moyen-Orient.',on:1,role:'Membre'}
 ];
+/* coordonnées des membres : visibles par toutes les membres sur leur fiche */
+const MTEL=['+41 79 214 63 08','+41 78 655 12 47','+41 79 803 41 96','+41 76 342 18 50','+41 79 567 90 23','+41 78 129 74 66','+41 79 448 25 81','+41 76 731 06 39','+41 79 960 52 14','+41 78 284 37 92'];
+const mMail=m=>norm(m.n.split(' ')[0]).replace(/[^a-z]/g,'')+'@'+norm(m.c.split(' ')[0]).replace(/[^a-z]/g,'')+'.ch';
+const mTel=m=>MTEL[M.indexOf(m)]||'+41 79 482 31 07';
 /* mo = mois compté depuis janvier 2026 (11 = décembre 2026, 12 = janvier 2027) */
 const EV=[
  {id:0,d:3,mo:11,t:'Dîner d’exception',s:'Chef étoilé, table de douze',l:'Hôtel des Bergues, Genève',a:'Genève',h:'19h30',px:180,img:IMG.diner,left:4,cap:12},
  {id:1,d:9,mo:11,t:'Masterclass patrimoine',s:'Structurer et protéger ce que vous avez bâti',l:'Galerie Rive, Lausanne',a:'Lausanne',h:'18h00',px:120,img:IMG.conf,left:9,cap:24},
  {id:2,d:12,mo:11,t:'Soirée privée de l’hiver',s:'Champagne, musique, rencontres',l:'Villa Bellerive, Zurich',a:'Zurich',h:'20h00',px:150,img:IMG.soiree,left:16,cap:40},
- {id:3,d:17,mo:11,t:'Mental de dirigeante',s:'Atelier en petit comité',l:'Maison Alpina, Sion',a:'Sion',h:'17h30',px:90,img:IMG.bar,left:6,cap:14},
+ {id:3,d:17,mo:11,t:'Mental de dirigeante',s:'Atelier en petit comité',l:'Maison Alpina, Sion',a:'Sion',h:'17h30',px:90,img:IMG.bar,left:0,cap:14,wl:0},
  {id:4,d:21,mo:11,t:'Valoriser son entreprise',s:'Masterclass appliquée avec une banquière d’affaires',l:'Espace Lac, Neuchâtel',a:'Neuchâtel',h:'18h30',px:120,img:IMG.conf2,left:11,cap:24},
  {id:5,d:15,mo:12,t:'Retraite annuelle',s:'Trois jours au calme, entre dirigeantes',l:'Chalet Mirabeau, Crans-Montana',a:'Sion',h:'16h00',px:980,img:IMG.bar,left:7,cap:20},
  {id:6,d:28,mo:12,t:'Parler à la presse',s:'Masterclass avec une rédactrice en chef',l:'Maison de la Presse, Fribourg',a:'Fribourg',h:'18h30',px:120,img:IMG.team,left:12,cap:20},
@@ -1063,6 +1119,8 @@ const ico={
  coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.4c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.8 5.8 1.5 5.8 4.2 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6v2M12 16.4V18"/></svg>',
  mega:'<svg viewBox="0 0 24 24"><path d="M4 10v4h3l7 4.5v-13L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6"/></svg>',
  log:'<svg viewBox="0 0 24 24"><rect x="5.5" y="4" width="13" height="16" rx="1.6"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg>',
+ mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.6l8.4 6.4 8.4-6.4"/></svg>',
+ part:'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.4L7.2 21l4.8-2.6 4.8 2.6-1.5-7.6"/></svg>',
  phone:'<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></svg>',
  laptop:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.4"/><path d="M3 18.5h18"/></svg>',
  /* bouton de lecture H : deux formes qui se transforment (attribut d pour Safari, propriété CSS d pour l'animation) */
@@ -1072,7 +1130,7 @@ const ico={
 const PMD={a:['M8 5 L13 8.2 L13 15.8 L8 19 Z','M7 5 L10.5 5 L10.5 19 L7 19 Z'],b:['M13 8.2 L19 12 L19 12 L13 15.8 Z','M13.5 5 L17 5 L17 19 L13.5 19 Z']};
 
 const S={tab:'home',hist:[],role:'admin',mo:11,selEv:0,agA:'Toutes',crmSec:'carnet',ctFlash:null,places:1,ev:null,
- booked:{1:{n:1,no:'LU-0912-3184'}},
+ booked:{1:{n:1,no:'LU-0912-3184'}},wait:{},freed:{},
  prefs:{ev:true,rp:true,msg:true,rem:false},
  threads:{0:[{me:0,t:'Ravie de vous retrouver le 3 décembre au dîner. Vous venez accompagnée ?',h:'18h02'}]},
  notifs:[
@@ -1171,7 +1229,7 @@ function hex(m,px=160){const bg=m.img?`background-image:url(${m.img});background
 const ROLE_L={membre:'Membre',admin:'Administratrice',resp:'Responsable d’antenne'};
 let tabKey='';
 function tabs(){
-  const t=[['home','Accueil',ico.home],['membres','Membres',ico.mem],['agenda','Événements',ico.cal],['replays','Replays',ico.play]];
+  const t=[['home','Accueil',ico.home],['membres','Membres',ico.mem],['agenda','Événements',ico.cal],['replays','Replays',ico.play],['partenaires','Partenaires',ico.part]];
   const key=S.role+(ME.img?1:0)+ME.n;
   if(key!==tabKey){tabKey=key;
     const btn=([k,l,i])=>`<button class="tab" data-t="${k}" onclick="go('${k}')">${i}<span>${l}</span></button>`;
@@ -1210,7 +1268,7 @@ function go(t){
 function render(anim){
   if(S.role==='membre'&&S.tab==='crm')S.tab='home';
   if(S.role!=='admin'&&S.tab==='param'){S.tab='compte';S.pp=null;tabs()}
-  const m=$('main'),y=m.scrollTop,f={home:homePage,membres:membresPage,agenda:agendaPage,replays:replaysPage,crm:crmPage,compte:comptePage,param}[S.tab]||homePage;
+  const m=$('main'),y=m.scrollTop,f={home:homePage,membres:membresPage,agenda:agendaPage,replays:replaysPage,partenaires:partenairesPage,crm:crmPage,compte:comptePage,param}[S.tab]||homePage;
   m.innerHTML=`<div class="page ${anim?'enter':''}">${f()}${CREDIT}</div>`;
   if(!anim)m.scrollTop=y;
   icoMount();
@@ -1298,6 +1356,27 @@ function replaysPage(){
   return `${topb()}<header class="hd"><h1>Les <span class="gold">replays</span>.</h1><p class="lede">Les masterminds de la communauté, à revoir quand vous voulez.</p></header>
   <div class="rpgrid mq-rpgrid">${L.map(i=>rpCard(RP[i],i)).join('')}</div>`;
 }
+/* Partenaires : les logos officiels (récupérés sur le site de chaque maison), une fiche au toucher */
+const OA_LOGO='<span class="pt-oa">octopus<span>ark<i>.</i></span></span>';
+const PART=[
+ {k:'millennium',n:'Millennium',s:'Affaires et événements',a:'Crissier, Vaud',u:'https://www.millennium.ch',w:'millennium.ch',h:[64,108],
+  t:'Un lieu d’affaires et de rencontres unique en Suisse romande, aux portes de Lausanne. Un auditorium de 500 places, douze salles de conférence, des restaurants, une épicerie fine et un club de jazz. Le cadre des grands rendez-vous de la communauté.'},
+ {k:'gemmyo',n:'Gemmyo',s:'Joaillerie',a:'Genève',u:'https://www.gemmyo.com',w:'gemmyo.com',h:[20,34],
+  t:'Maison de joaillerie fondée en 2011 par Pauline Laigneau et Charif Debs. Des bijoux fabriqués en France, un large choix de pierres précieuses et des montres réalisées dans le Jura suisse.'},
+ {k:'baume',n:'Baume & Mercier',s:'Horlogerie',a:'Genève',u:'https://www.baume-et-mercier.com',w:'baume-et-mercier.com',h:[46,76],
+  t:'Maison d’horlogerie genevoise fondée en 1830. Des montres élégantes et intemporelles, pensées pour accompagner les moments qui comptent.'},
+ {k:'oddo',n:'ODDO BHF',s:'Banque privée et gestion',a:'Genève, Lausanne, Zurich',u:'https://www.oddo-bhf.com',w:'oddo-bhf.com',h:[60,96],
+  t:'Groupe financier européen indépendant, fort de plus de 175 ans d’histoire. Banque privée, gestion d’actifs et banque d’investissement, avec des équipes à Genève, Lausanne et Zurich.'},
+ {k:'octopus',n:'Octopus ARK',s:'Automatisation et IA',a:'Fribourg',u:'https://octopusark.ch',w:'octopusark.ch',
+  t:'Agence d’automatisation basée à Fribourg. Elle libère les entreprises des tâches répétitives grâce à des automatisations sur mesure et à l’intelligence artificielle. Octopus ARK a conçu l’application Level Up.'}];
+const ptLogo=(p,big)=>p.k==='octopus'?OA_LOGO:`<img src="partenaires/${p.k}.png" alt="${p.n}" style="height:${big?Math.round(p.h[1]*1.25):p.h[isDesk()?1:0]}px">`;
+function partenairesPage(){
+  return `${topb()}<header class="hd"><h1>Nos <span class="gold">partenaires</span>.</h1><p class="lede">Des maisons qui partagent nos valeurs et accompagnent la communauté.</p></header>
+  <div class="pt-grid">${PART.map((p,i)=>`<button class="pt" onclick="openPartner(${i})"><span class="plg">${ptLogo(p)}</span><span><b>${p.n}</b><small>${p.s}</small></span></button>`).join('')}</div>`}
+function openPartner(i){const p=PART[i];
+  openSheet(`<div class="pt-hero">${ptLogo(p,1)}</div><p class="eyebrow">${p.s}</p><h1 style="font-size:30px;margin-top:6px">${p.n}</h1>
+  <p style="font-size:14px;line-height:1.7;margin:18px 0 22px;color:var(--soft)">${p.t}</p><div class="rule" style="margin:0 0 6px"></div>
+  <div class="row"><span class="muted">Domaine</span><span>${p.s}</span></div><div class="row"><span class="muted">Présence</span><span>${p.a}</span></div><div class="row"><span class="muted">Site web</span><span><a class="pt-site" href="${p.u}" target="_blank" rel="noopener">${p.w}</a></span></div>`)}
 function crmPage(){
   const sec=S.crmSec,fl=S.ctFlash;S.ctFlash=null;
   const L=CT.map((c,i)=>[c,i]).sort(([a],[b])=>a.n.localeCompare(b.n,'fr'));
@@ -1317,17 +1396,30 @@ function evInfo(e){return `<p class="eyebrow">${dayLong(e)} · ${e.h}</p><h3>${e
 function agendaPage(){
   const evs=EV.slice().sort(byDate);
   const sel=evs.find(x=>x.id===S.selEv)||evs[0];S.selEv=sel.id;
-  let last=-1;const mh=e=>{const h=e.mo!==last?`<p class="mhead">${cap(MOISL[e.mo%12])} ${yr(e.mo)}</p>`:'';last=e.mo;return h};
-  const px=e=>`<span class="tag">${e.px} CHF</span>`,on=e=>sel&&e.id===sel.id;
+  let last=-1;const nmo=mo=>evs.filter(x=>x.mo===mo).length;
+  const mh=e=>{const n=nmo(e.mo),h=e.mo!==last?`<p class="mhead">${cap(MOISL[e.mo%12])} ${yr(e.mo)}<small>${n} événement${n>1?'s':''}</small></p>`:'';last=e.mo;return h};
+  const px=e=>S.wait[e.id]?'<span class="tag wl">En attente</span>':S.freed[e.id]?'<span class="tag wl">Place libérée</span>':!e.left?'<span class="tag">Complet</span>':`<span class="tag">${e.px} CHF</span>`,on=e=>sel&&e.id===sel.id;
   const head=`${topb()}<header class="hd"><h1>Les <span class="gold">événements</span>.</h1><p class="lede">Dîners, masterminds et soirées de la communauté.</p></header>`;
   return head+`<div class="ag-grid mq-ag"><div class="ag-l">${evs.map(e=>mh(e)+evRow(e,px(e),on(e))).join('')}</div><div class="ag-r"><div class="card mq-evp"><div class="dimg dk" style="background-image:url(${U(sel.img,1000)})"></div><div class="dtx">${evInfo(sel)}</div></div></div></div>`;
 }
 /* réservation : nombre de places, puis Stripe ; une fois payé, une ligne courte au lieu d'un gros bloc */
 function evAct(e){const bk=S.booked[e.id],n=S.pls[e.id]||1;
   if(bk)return `<div class="mq-bk">${ico.check}<span>Votre place est réservée<small>${bk.n} place${bk.n>1?'s':''} · reçu envoyé par e-mail</small></span></div><div class="btnrow">${calBtn(e.id)}</div>`;
-  if(!e.left)return `<div class="mq-bk off"><span>Complet<small>Les inscriptions sont closes.</small></span></div>`;
-  return `<div class="mq-buy"><div class="stepper"><button onclick="stepPlaces(${e.id},-1)" aria-label="Une place de moins">−</button><b data-pl="${e.id}">${n}</b><button onclick="stepPlaces(${e.id},1)" aria-label="Une place de plus">+</button></div><span class="mq-tot"><small>${n>1?'Total':'Total, jusqu’à 4 places'}</small><b class="gold" data-tot="${e.id}">${fmt(n*e.px)} CHF</b></span></div>
+  if(!e.left){const w=S.wait[e.id],nw=e.wl||0;
+    if(w)return `<div class="mq-bk wl">${ico.bell}<span>Vous êtes sur la liste d’attente<small>${w.pos===1?'Vous êtes la première.':`Position ${w.pos}.`} Vous recevez une notification dès qu’une place se libère.</small></span></div><div class="btnrow"><button class="btn ghost full" onclick="leaveWait(${e.id})">Quitter la liste d’attente</button></div>`;
+    return `<div class="mq-bk off"><span>Complet<small>${nw?`${nw} membre${nw>1?'s':''} en liste d’attente.`:'Toutes les places sont prises.'} Inscrivez-vous, vous serez prévenue si une place se libère.</small></span></div><div class="btnrow"><button class="btn full" onclick="joinWait(${e.id})">Rejoindre la liste d’attente</button></div>`}
+  const fr=S.freed[e.id]?`<div class="mq-bk wl">${ico.bell}<span>Une place s’est libérée pour vous<small>Elle vous est réservée pendant 24 heures.</small></span></div>`:'';
+  return `${fr}<div class="mq-buy"><div class="stepper"><button onclick="stepPlaces(${e.id},-1)" aria-label="Une place de moins">−</button><b data-pl="${e.id}">${n}</b><button onclick="stepPlaces(${e.id},1)" aria-label="Une place de plus">+</button></div><span class="mq-tot"><small>${n>1?'Total':'Total, jusqu’à 4 places'}</small><b class="gold" data-tot="${e.id}">${fmt(n*e.px)} CHF</b></span></div>
   <div class="btnrow"><button class="btn full" onclick="checkout(${e.id})">Réserver ma place</button>${calBtn(e.id)}</div>`}
+/* liste d'attente : on s'inscrit sur un événement complet ; si une place se libère, une notification arrive
+   (dans la maquette, une place se libère une dizaine de secondes après l'inscription) */
+function refreshEv(id){const sh=$('sheet');if(isOpen()&&S.ev&&S.ev.id===id&&sh.classList.contains('evs')){const y=sh.scrollTop;openEvent(id);sh.scrollTop=y}render()}
+function joinWait(id){const e=EV[id];e.wl=(e.wl||0)+1;S.wait[id]={pos:e.wl};toast('Vous êtes sur la liste d’attente');refreshEv(id);
+  clearTimeout(S.wait[id].t);S.wait[id].t=setTimeout(()=>placeFreed(id),10000)}
+function leaveWait(id){const e=EV[id],w=S.wait[id];if(!w)return;clearTimeout(w.t);delete S.wait[id];e.wl=Math.max(0,(e.wl||1)-1);toast('Vous avez quitté la liste d’attente');refreshEv(id)}
+function placeFreed(id){const e=EV[id];if(!S.wait[id])return;delete S.wait[id];e.wl=Math.max(0,(e.wl||1)-1);e.left=1;S.freed[id]=1;
+  notify('Une place s’est libérée',`${e.t}, ${dayLong(e)}. Elle vous est réservée pendant 24 heures.`,()=>openEvent(id));
+  toast(`Une place s’est libérée : ${e.t}`);refreshEv(id)}
 function stepPlaces(id,d){const e=EV[id],n=Math.min(Math.min(4,e.left),Math.max(1,(S.pls[id]||1)+d));S.pls[id]=n;
   document.querySelectorAll(`[data-pl="${id}"]`).forEach(x=>{x.textContent=n;x.animate([{transform:'translateY(-4px)',opacity:.3},{transform:'none',opacity:1}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'})});
   document.querySelectorAll(`[data-tot="${id}"]`).forEach(x=>{x.textContent=fmt(n*e.px)+' CHF';x.previousElementSibling.textContent='Total'})}
@@ -1352,7 +1444,7 @@ function checkout(id){const e=EV[id],n=S.pls[id]||1,t=n*e.px;S.ev=e;S.places=n;
 <button class="apple" aria-label="Payer avec Apple Pay" onclick="payNow(this)">${ico.apple}Pay</button><p class="or">Ou payer par carte</p><div class="lbl">E-mail</div><div class="in">${ME.mail}</div><div class="lbl">Informations de la carte</div><div class="in cardin"><span>4242 4242 4242 4242</span><span style="color:#8792a2;font-size:11px;letter-spacing:.06em">VISA</span></div><div class="split"><div>12 / 28</div><div>123</div></div><div class="lbl">Nom du titulaire de la carte</div><div class="in">${ME.n}</div><div class="lbl">Pays ou région</div><div class="in">Suisse<span style="color:#8792a2">⌄</span></div><button class="pay" id="payb" onclick="payNow(this)">Payer ${fmt(t)},00 CHF</button>
 <p class="stp-f">Optimisé par <b>stripe</b><span>Conditions</span><span>Confidentialité</span></p></div><p class="secure">Maquette de démonstration. Aucun paiement réel.</p>`,{cls:'pay'})}
 function confirmPay(){const e=S.ev,n=S.places,t=n*e.px,no='pi_3Q'+(7400+e.id*137%900)+'LvU'+pad(e.d);
-  S.booked[e.id]={n,no};e.left=Math.max(0,e.left-n);S.pls[e.id]=1;
+  S.booked[e.id]={n,no};e.left=Math.max(0,e.left-n);S.pls[e.id]=1;delete S.freed[e.id];
   notify('Inscription confirmée',`${e.t}, ${dayLong(e)} à ${e.h}.`,()=>openEvent(e.id));
   openSheet(`<div class="mq-ok">${ico.hexok}<h1 style="font-size:28px">Paiement <span class="gold">confirmé</span>.</h1><p class="muted">Votre place est réservée. Stripe vous a envoyé le reçu à ${ME.mail}.</p></div>
   <div class="rule" style="margin:24px 0 6px"></div><div class="row"><span class="muted">Événement</span><span>${e.t}</span></div><div class="row"><span class="muted">Date</span><span>${dayLong(e)} · ${e.h}</span></div><div class="row"><span class="muted">Lieu</span><span>${e.l}</span></div><div class="row"><span class="muted">Places</span><span>${n}</span></div><div class="row"><span class="muted">Montant payé</span><span>${fmt(t)},00 CHF</span></div>
@@ -1558,7 +1650,7 @@ function closeSheet(){$('sheetBg').classList.remove('on');const was=S.pl;stopPla
 const isOpen=()=>$('sheetBg').classList.contains('on');
 const media=(img,inner,h,pos='center')=>`<div class="sheet-media dk" style="${h?`height:${h}px`:''}"><div class="bg" style="background-image:url(${img});background-position:${pos}"></div>${inner}</div>`;
 function openMember(i){const m=M[i],nx=upcoming().find(e=>e.a===m.a)||upcoming()[0];document.querySelectorAll(`.m[data-mi="${i}"]`).forEach(x=>x.classList.add('msel'));
-  openSheet(`${media(U(m.p,900),`<span class="eyebrow">${m.a} · ${m.e}</span><h1 style="font-size:30px">${m.n}</h1>`,340,'center 22%')}<p class="muted" style="font-size:13px">${m.r} · ${m.c}</p><p style="margin-top:12px;display:flex;gap:8px"><span class="tag">${m.a}</span><span class="tag">${m.e}</span></p><p style="font-size:14px;line-height:1.7;margin:22px 0;color:var(--soft)">${m.bio}</p><div class="rule" style="margin:0 0 6px"></div><div class="row"><span class="muted">Peut aider sur</span><span>${m.e}</span></div><div class="row"><span class="muted">Cherche</span><span>Partenaires en Suisse romande</span></div><div class="row"><span class="muted">Prochain événement</span><span>${nx.d} ${mois[nx.mo%12]} · ${nx.t}</span></div>`,{media:1})}
+  openSheet(`${media(U(m.p,900),`<span class="eyebrow">${m.a} · ${m.e}</span><h1 style="font-size:30px">${m.n}</h1>`,340,'center 22%')}<p class="muted" style="font-size:13px">${m.r} · ${m.c}</p><p style="margin-top:12px;display:flex;gap:8px"><span class="tag">${m.a}</span><span class="tag">${m.e}</span></p><p style="font-size:14px;line-height:1.7;margin:22px 0;color:var(--soft)">${m.bio}</p><div class="mq-coord"><a class="mq-co" href="mailto:${mMail(m)}"><span class="ci">${ico.mail}</span><span><small>E-mail</small><b>${mMail(m)}</b></span></a><a class="mq-co" href="tel:${mTel(m).replace(/\s/g,'')}"><span class="ci">${ico.phone}</span><span><small>Téléphone</small><b>${mTel(m)}</b></span></a></div><div class="rule" style="margin:0 0 6px"></div><div class="row"><span class="muted">Peut aider sur</span><span>${m.e}</span></div><div class="row"><span class="muted">Cherche</span><span>Partenaires en Suisse romande</span></div><div class="row"><span class="muted">Prochain événement</span><span>${nx.d} ${mois[nx.mo%12]} · ${nx.t}</span></div>`,{media:1})}
 /* ---------- messagerie ---------- */
 function msgsHtml(i){const th=S.threads[i]||[];return `<p class="chat-start">Votre conversation avec ${M[i].n.split(' ')[0]} commence ici. Les échanges restent dans la communauté.</p>`+th.map(x=>`<div class="msg ${x.me?'me':'her'}">${esc(x.t)}<small>${x.h}</small></div>`).join('')}
 function openChat(i){const m=M[i];S.chat=i;openSheet(`<div class="chat-h">${av(m,120)}<div><b>${m.n}</b><small>${m.r} · ${m.c}</small></div></div><div class="msgs" id="msgs">${msgsHtml(i)}</div><form class="composer" onsubmit="sendMsg(event,${i})"><input id="msgin" placeholder="Écrire à ${m.n.split(' ')[0]}" autocomplete="off" enterkeyhint="send"><button aria-label="Envoyer">${ico.send}</button></form>`,{cls:'chat'});
@@ -1577,7 +1669,7 @@ function closeNotifs(){const pn=$('nmenu'),v=$('nmVeil');if(!pn)return;pn.id='';
 function notify(t,s,goFn){S.notifs.unshift({t,s,h:hm(),read:0,go:goFn})}
 
 function openEvent(id){const e=EV[id];S.ev=e;const who=M.slice(e.id%5,e.id%5+4);
-  openSheet(`${media(U(e.img,1000),`<span class="eyebrow">${dayLong(e)} · ${e.h}</span><h1 style="font-size:30px">${e.t}</h1>`,340)}<p class="muted" style="font-size:13px">${e.s}</p><p class="gds">${S.booked[e.id]?`<span class="tag res">Réservé</span>`:''}<span class="tag">${e.a}</span>${e.left<6&&e.left&&!S.booked[e.id]?`<span class="tag">Plus que ${e.left} places</span>`:''}</p>
+  openSheet(`${media(U(e.img,1000),`<span class="eyebrow">${dayLong(e)} · ${e.h}</span><h1 style="font-size:30px">${e.t}</h1>`,340)}<p class="muted" style="font-size:13px">${e.s}</p><p class="gds">${S.booked[e.id]?`<span class="tag res">Réservé</span>`:''}<span class="tag">${e.a}</span>${e.left<6&&e.left&&!S.booked[e.id]&&!S.freed[e.id]?`<span class="tag">Plus que ${e.left} places</span>`:''}${!e.left&&!S.booked[e.id]?`<span class="tag">${S.wait[e.id]?'Liste d’attente':'Complet'}</span>`:''}</p>
   <p class="lead">${EVTXT[e.id]||'Un rendez-vous de la communauté, en petit comité. Les places sont nominatives, les invitées sont les bienvenues.'}</p>
   <div class="who"><span class="stack">${who.map(m=>av(m,80)).join('')}</span><span>${who[0].n.split(' ')[0]}, ${who[1].n.split(' ')[0]} et ${Math.max(2,e.cap-e.left-2)} autres membres y seront</span></div>
   <div class="rule" style="margin:22px 0 6px"></div><div class="row"><span class="muted">Lieu</span><span>${e.l}</span></div><div class="row"><span class="muted">Participation</span><span>${e.px} CHF par place</span></div><div class="row"><span class="muted">Places restantes</span><span>${e.left} sur ${e.cap}</span></div>
@@ -1633,7 +1725,7 @@ function openContact(i){const c=CT[i],o=OPP.find(x=>x.ct===i);
   const mail=norm(c.n.split(' ')[0])+'@'+norm(c.c.split(' ')[0]).replace(/[^a-z]/g,'')+'.ch';
   const stChips=c.mi==null?`<p class="eyebrow" style="margin-top:22px">Statut</p><div class="chips">${['Prospect','Partenaire','Membre'].map(s=>chip(s,c.st===s,`setCtSt(${i},'${s}')`)).join('')}</div>`:'';
   openSheet(`${head}<p class="muted" style="font-size:13px">${esc(c.r||'')}${c.r?' · ':''}${esc(c.c)}</p><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${stTag(c)}<span class="tag">${c.a}</span>${c.st==='Membre'?`<span class="tag ${c.adh==='À renouveler'?'warn':''}">${c.adh}</span>`:''}${o?`<span class="tag">${o.st}</span>`:''}</div>${stChips}<div class="rule"></div>
-  ${o?`<div class="row"><span class="muted">Opportunité</span><span>${esc(o.t)} · ${fmt(o.v)} CHF</span></div>`:''}${c.st==='Membre'?`<div class="row"><span class="muted">Adhésion</span><span>${c.adh==='À renouveler'?'À renouveler avant le 31 décembre':'À jour jusqu’en 2027'}</span></div>`:''}<div class="row"><span class="muted">E-mail</span><span>${c.mail===''?'<span class="muted">Non renseigné</span>':esc(c.mail||mail)}</span></div><div class="row"><span class="muted">Téléphone</span><span>${c.tel===''?'<span class="muted">Non renseigné</span>':esc(c.tel||'+41 79 482 31 07')}</span></div><div class="row"><span class="muted">Présentée par</span><span>${c.mi===0?'Fondatrice de la communauté':c.by?esc(c.by):'Claire Morand'}</span></div><div class="row"><span class="muted">Dernier échange</span><span>${lastTxt(c)}</span></div>
+  ${o?`<div class="row"><span class="muted">Opportunité</span><span>${esc(o.t)} · ${fmt(o.v)} CHF</span></div>`:''}${c.st==='Membre'?`<div class="row"><span class="muted">Adhésion</span><span>${c.adh==='À renouveler'?'À renouveler avant le 31 décembre':'À jour jusqu’en 2027'}</span></div>`:''}<div class="row"><span class="muted">E-mail</span><span>${c.mail===''?'<span class="muted">Non renseigné</span>':esc(c.mail||(c.mi>=0?mMail(M[c.mi]):mail))}</span></div><div class="row"><span class="muted">Téléphone</span><span>${c.tel===''?'<span class="muted">Non renseigné</span>':esc(c.tel||(c.mi>=0?mTel(M[c.mi]):'+41 79 482 31 07'))}</span></div><div class="row"><span class="muted">Présentée par</span><span>${c.mi===0?'Fondatrice de la communauté':c.by?esc(c.by):'Claire Morand'}</span></div><div class="row"><span class="muted">Dernier échange</span><span>${lastTxt(c)}</span></div>
   <h2>Notes <span class="link">${c.notes.length}</span></h2><div id="notes">${notesHtml(c)}</div>
   ${fld('Nouvelle note','<textarea id="noteIn" placeholder=" "></textarea>')}
   <div class="btnrow"><button class="btn full" onclick="addNote(${i})">Ajouter la note</button>${c.mi!=null&&c.mi>=0?`<button class="btn ghost full" onclick="openMember(${c.mi})">Voir sa fiche</button>`:`<button class="btn ghost full" onclick="toast('Relance planifiée')">Planifier une relance</button>`}</div>`,{media:1})}
